@@ -1,0 +1,10 @@
+# Virtual environment
+venv/
+.venv/
+
+# API keys and secrets
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
