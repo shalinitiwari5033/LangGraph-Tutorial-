@@ -5,7 +5,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import BaseMessage
 from dotenv import load_dotenv
 import os
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
 
 load_dotenv()
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
@@ -23,7 +23,7 @@ def chat_node(state:ChatState):
     response=llm.invoke(messages)
     return {"messages":[response]}
 
-checkpointer=MemorySaver()
+checkpointer=InMemorySaver()
 graph=StateGraph(ChatState)
 graph.add_node("chat_node",chat_node)
 graph.add_edge(START,"chat_node")
