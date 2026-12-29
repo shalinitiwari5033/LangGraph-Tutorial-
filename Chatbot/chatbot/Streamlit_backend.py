@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 import os
 from langgraph.checkpoint.memory import InMemorySaver
 
-load_dotenv()
+load_dotenv("D:\shalini info\shalini projects\LangGraph\.env")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 llm = ChatGoogleGenerativeAI(

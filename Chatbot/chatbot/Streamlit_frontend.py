@@ -68,8 +68,12 @@ if user_input:
     st.session_state['message_history'].append(
         {'role': 'user', 'content': user_input}
     )
-    CONFIG = {'configurable': {'thread_id':st.session_state['thread_id'] }}
-
+    # CONFIG = {'configurable': {'thread_id':st.session_state['thread_id'] }}  
+    CONFIG = {'configurable': {'thread_id':st.session_state['thread_id'] },     #add new config for adding langsmith thread
+         'metadata':{
+            "thread_id": st.session_state['thread_id']
+         },
+         "run_name":"chat_turn",}
     with st.chat_message('user'):
         st.markdown(user_input)
 
